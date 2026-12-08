@@ -1,3 +1,99 @@
 {
-  "theme": "dark"
+  "hooks": {
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/lucasteloeken/.local/bin/orchard hook waiting",
+            "timeout": 5,
+            "type": "command"
+          }
+        ],
+        "matcher": "permission_prompt|elicitation_dialog"
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/lucasteloeken/.local/bin/orchard hook waiting",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/lucasteloeken/.local/bin/orchard hook working",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/lucasteloeken/.local/bin/orchard hook end",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/lucasteloeken/.local/bin/orchard hook idle",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/lucasteloeken/.local/bin/orchard hook stop",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "command": "/Users/lucasteloeken/.local/bin/orchard hook working",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  },
+  "model": "opus",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": 400000,
+      "effortLevel": "medium"
+    }
+  },
+  "permissions": {
+    "allow": [
+      "Bash(orchard list:*)",
+      "Bash(orchard spawn:*)",
+      "Bash(orchard send:*)",
+      "Bash(orchard report:*)"
+    ]
+  },
+  "theme": "dark",
+  "tui": "fullscreen"
 }

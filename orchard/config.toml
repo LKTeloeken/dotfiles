@@ -1,0 +1,40 @@
+# ~/.config/orchard/config.toml
+# Based on config.example.toml from the orchard repo.
+
+root = ["~/Documents/projects/personal", "~/projects/personal/dotfiles", "~/Documents/projects/work/suitable"]
+editor = "nvim"              # defaults to $EDITOR
+socket = "work"              # inner tmux server: tmux -L work
+sidebar_width = 30           # starting width; resizing is remembered in ~/.local/state/orchard/sidebar-width
+rightbar_width = 40          # right pane with open PRs and listening ports
+chat_dir = "~/chats"         # where Ctrl+P's "New chat" opens Claude (created when missing)
+
+# Folder names never descended into while scanning. Omit to use the built-in list.
+# prune = ["node_modules", "vendor", "archive"]
+
+# Windows created for each new session, in order. The first one is focused.
+# [[windows]]
+# name = "ai"
+# cmd = "claude"
+# [[windows]]
+# name = "term"
+# [[windows]]
+# name = "code"
+# cmd = "nvim ."
+
+# Preparing new worktrees: copy/link from the main checkout, then run.
+# [[setup]]
+# repos = ["~/projects/personal/**"]
+# copy = [".env", ".env.local"]
+# link = []
+# run = "bun install --frozen-lockfile"
+
+# Claude accounts. Each session gets CLAUDE_CONFIG_DIR from the first account
+# (alphabetical) whose `repos` glob matches the repo path; otherwise the default.
+default_account = "personal"
+
+[accounts.personal]
+dir = "~/.claude"
+
+[accounts.work]
+dir = "~/.claude-work"
+repos = ["~/Documents/projects/work/suitable/**"]

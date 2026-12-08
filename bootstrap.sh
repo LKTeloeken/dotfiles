@@ -29,8 +29,8 @@ MODULES=(
   scroll-fix "ScrollFix (natural scrolling per device)"
   notifyq    "notifyq notifications CLI and daemon"
   vscode     "VS Code settings, Islands theme fork and Custom UI Style"
-  claude     "Claude Code profiles: default and isa (personal, shared sessions) and work"
-  configs    "btop, uv, yarn, zed, opencode and Raycast configs"
+  claude     "Claude Code profiles: default and isa (personal, shared sessions), work (professional)"
+  configs    "btop, uv, yarn, zed, opencode, orchard and Raycast configs"
 )
 
 # ---------------------------------------------------------------- helpers
@@ -389,6 +389,20 @@ link_claude_profile() {
   done
 }
 
+# MCP servers are not read from settings.json; they live in each config dir's
+# .claude.json, so register them per profile (idempotent).
+register_claude_mcp() {
+  local config_dir="$1"
+  local name="$2"
+  shift 2
+
+  command -v claude >/dev/null 2>&1 || return 0
+  if CLAUDE_CONFIG_DIR="$config_dir" claude mcp get "$name" >/dev/null 2>&1; then
+    return 0
+  fi
+  CLAUDE_CONFIG_DIR="$config_dir" claude mcp add --scope user "$name" -- "$@"
+}
+
 module_claude() {
   # Accounts are separate logins, one per config dir (see the claude-* aliases
   # in fish/config.fish). Run /login once in each.
@@ -397,11 +411,19 @@ module_claude() {
   link_claude_profile work "$HOME/.claude-work"
 
   # The two personal accounts share sessions, memory and history through ~/.claude
-  local item
+  local item config_dir
   for item in projects file-history plans history.jsonl; do
     [[ -e "$HOME/.claude/$item" ]] || mkdir -p "$HOME/.claude/$item"
     link_item "$HOME/.claude/$item" "$HOME/.claude-isa/$item"
   done
+
+  # zenpilot (https://github.com/beSaif/zenpilot) controls the Zen browser.
+  # Its binary is installed separately in ~/.local/bin.
+  if [[ -x "$HOME/.local/bin/zenpilot" ]]; then
+    for config_dir in "$HOME/.claude" "$HOME/.claude-isa" "$HOME/.claude-work"; do
+      register_claude_mcp "$config_dir" zenpilot "$HOME/.local/bin/zenpilot"
+    done
+  fi
 }
 
 module_configs() {
@@ -412,6 +434,7 @@ module_configs() {
   link_item "$DOTFILES_DIR/yarn" "$HOME/.config/yarn"
   link_item "$DOTFILES_DIR/zed" "$HOME/.config/zed"
   link_item "$DOTFILES_DIR/opencode" "$HOME/.config/opencode"
+  link_item "$DOTFILES_DIR/orchard" "$HOME/.config/orchard"
   link_item "$DOTFILES_DIR/raycast" "$HOME/.config/raycast"
 }
 
