@@ -13,3 +13,4 @@ fish/fish_variables
 kitty/pywal-colors.conf
 
 claude/quarantine/
+zed/prompts/prompts-library-db.0.mdb/lock.mdb
